@@ -650,7 +650,7 @@ function hoursTable(store){
 }
 
 /* ===================== AGGIORNAMENTO AUTOMATICO ===================== */
-const APP_VERSION="20261127120336";
+const APP_VERSION="20261129100844";
 let lastCheck=0, updating=false;
 async function checkUpdate(force){
   if(updating) return false;
@@ -931,7 +931,7 @@ function openRegSheet(id){
 }
 function vReg(){
   const perks=[
-    ["💳","Sconto esclusivo del 10% tutto l'anno","Riservato a te, anche sulle nuove collezioni, con una spesa minima di 50 €.",true],
+    ["💳","Sconto esclusivo del 10% tutto l'anno","Riservato a te, anche sulle nuove collezioni, con una spesa minima di 50 € (non cumulabile con altre promo).",true],
     ["📣","Promozioni in anteprima","Sei tra i primi a sapere di promozioni, Black Friday e saldi."],
     ["🆕","Nuovi arrivi","Ti avvisiamo quando arrivano le nuove collezioni dei tuoi brand preferiti."],
     ["🎉","Inviti a eventi","Serate in negozio, presentazioni dei brand, personalizzazioni live."],
