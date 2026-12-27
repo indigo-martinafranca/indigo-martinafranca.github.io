@@ -284,6 +284,20 @@ nav.tabs a.reg-tab{color:#128C4B}
 @keyframes urgp{0%{box-shadow:0 0 0 0 rgba(255,255,255,.65)}70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
 .slide.xc{padding:18px 140px 18px 20px!important;justify-content:center}.slide.xc .tag{position:relative!important;top:auto;left:auto;align-self:flex-start;margin-bottom:10px;z-index:2}.slide.xc h3,.slide.xc p,.slide.xc .cta{position:relative;z-index:2}.slide.xc p{margin:6px 0 14px}.slide.xc .cta{align-self:flex-start}.slide.xc .slimg{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);width:132px;height:auto;z-index:1;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 .slide.xc .tag{background:#E8B54A;color:#0D3322;white-space:nowrap}.slide.xc h3{color:#F3C969}.slide.xc .cta{background:#E8B54A;color:#0D3322}
+.slide.ld{padding:18px 14px 16px!important;justify-content:center;min-height:0;border:1px solid rgba(232,194,106,.35)}
+.slide.ld .slimg2{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:.55;z-index:0;pointer-events:none}
+.slide.ld .tag,.slide.ld h3,.slide.ld p{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.slide.ld .slimg{position:relative!important;inset:auto!important;transform:none!important;width:100%!important;max-width:520px;height:auto;margin:8px auto 0;display:block;z-index:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+.slide.ld .cta{position:relative;z-index:1;align-self:center;background:linear-gradient(180deg,#F5D98B,#C9952E);color:#1A1205;margin-top:12px}
+.ld-pg{text-align:left}.ld-pg .xc-full{margin-bottom:18px}
+.ld-big{text-align:center;font-weight:800;font-size:17px;margin:0 0 10px}.ld-big span{display:block;font-size:38px;line-height:1.05;letter-spacing:-.5px;background:linear-gradient(180deg,#E9C46A,#A8741C);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ld-lead{text-align:center;font-size:15px;line-height:1.45;margin:0 0 16px!important}
+.ld-box{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}.ld-box h3{font-size:15px;font-weight:800;margin:0 0 10px}
+.ld-row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:7px 0;border-top:1px solid #eee}.ld-row:first-of-type{border-top:0}.ld-row b{white-space:nowrap}.ld-off b{color:#C62828}
+.ld-st{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #eee;color:inherit;text-decoration:none;font-size:14px}.ld-st:first-of-type{border-top:0}.ld-st .th{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:0 0 40px}.ld-st .th img{max-width:80%;max-height:80%}.ld-st i{margin-left:auto;font-style:normal;opacity:.4;font-size:20px}
+.ld-how{background:#1A1205;color:#fff}.ld-how p{font-size:14px;margin:0!important}
+.ld-note{font-size:12px!important;opacity:.7;text-align:center;margin:4px 0 16px!important}.ld-pg .ld-btn{display:block;text-align:center}
+.ld-top{background:radial-gradient(ellipse at 50% 30%,#2A2110,#000)!important}.ld-k{background:#E8C26A!important;color:#1A1205!important}.ld-top p{color:#F5D98B!important;font-weight:800}.ld-btn{background:#1A1205!important;border:1px solid #C9952E}
 .xc-top{background:radial-gradient(circle at 70% 40%,#1F6B45,#0D3322)!important}.xc-k{color:#0D3322!important;background:#E8B54A!important}.xc-top p{color:#F3C969!important;font-weight:800}
 .xc-pg{padding:16px;text-align:center}.xc-full{width:100%;max-width:560px;border-radius:18px;display:block;margin:0 auto 14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}.xc-pg p{font-size:15px;margin:0 0 16px}
 .xc-btn{display:inline-block;background:#155234;color:#fff;font-weight:800;padding:13px 22px;border-radius:99px;text-decoration:none}
@@ -561,6 +575,7 @@ const CONFIG = {
   // Banner home (si aggiornano qui). Niente prezzi/sconti senza conferma.
   // "until": il banner sparisce da solo dopo questa data (AAAA-MM-GG)
   banners: [
+    { tag:"29 e 30 dicembre", title:"THE LAST DAYS", text:"Gli ultimi 2 giorni dell'anno: tutto al -30%.", cta:"Scopri", link:"#lastdays", bg:"radial-gradient(ellipse at 50% 40%,#2A2110 0%,#0B0905 55%,#000 100%)", img:"photos/lastdays/titolo.webp", img2:"photos/lastdays/fuochi.webp", cls:"ld", from:"2026-12-29", until:"2026-12-30" },
     { tag:"Ultimo giorno: 18 dicembre", tagToday:"Ultimo giorno: oggi", lastDay:"2026-12-18", title:"RITIRA LA TUA SHOPPING LIST!", text:"Prima acquisti, più risparmi: fino al -25%.", cta:"Ritirala ora", link:"#shopping", bg:"linear-gradient(135deg,#7A0F1C,#B3202F 55%,#D63A45)", img:"photos/sl/fronte-s.webp", img2:"photos/sl/retro-s.webp", cls:"xmas sl urg", from:"2026-12-01", until:"2026-12-18" },
     { tag:"19–24 dicembre", title:"X-CASH CHRISTMAS", text:"Ritira le tue banconote natalizie in tutti i nostri store.", cta:"Scopri", link:"#xcash", bg:"radial-gradient(circle at 72% 45%,#1F6B45 0%,#155234 45%,#0D3322 100%)", img:"photos/xcash/banconote.webp", cls:"xc", from:"2026-12-19", until:"2026-12-24" },
     { tag:"Fino al 29 novembre", title:"BLACK FRIDAY", text:"Fino a domenica 29 novembre in tutti i negozi inDigo. Ti aspettiamo in store!", cta:"Trova il negozio", link:"#negozi", bg:"#000", dark:true, img:"__BF__", cls:"bfx", until:"2026-11-29" },
@@ -584,7 +599,7 @@ const CONFIG = {
     "2026-12-19":[["09:30","13:00"],["16:30","21:00"]], "2026-12-20":[["09:30","13:00"],["16:30","20:30"]],
     "2026-12-21":[["09:00","13:00"],["16:00","20:30"]], "2026-12-22":[["09:00","13:00"],["16:00","20:30"]],
     "2026-12-23":[["09:00","13:30"],["15:00","21:00"]], "2026-12-24":[["09:00","13:30"],["14:30","20:00"]],
-    "2026-12-25":[], "2026-12-26":[], "2026-12-31":[], "2027-01-01":[]
+    "2026-12-25":[], "2026-12-26":[], "2026-12-29":[["09:30","13:00"],["16:30","20:30"]], "2026-12-30":[["09:30","13:00"],["16:30","20:30"]], "2026-12-31":[], "2027-01-01":[]
   }
 };
 
@@ -1086,6 +1101,25 @@ function vAcademy(){
 
 /* ========================= ROUTER ========================= */
 const ROUTES={home:["Home",I.home,vHome],negozi:["Negozi",I.pin,vNegozi],registrati:["Registrati",I.user,vReg],calendario:["Calendario",I.cal,vCalendario],shop:["Shop",I.bag,vShop],contatti:["Contatti",I.chat,vContatti],lavora:["Lavora con noi",I.brief,vLavora],academy:["inDigo Academy",I.brief,vAcademy]};
+const LD={from:"2026-12-29", until:"2026-12-30"};
+const ldOn=()=>PREVIEW||(iso(romeNow().date)>=LD.from&&iso(romeNow().date)<=LD.until);
+function vLastdays(){
+  const st=id=>CONFIG.stores.find(x=>x.id===id);
+  const list=["glam","web","tnt","33","indigo"].map(st).filter(Boolean).map(x=>`<a class="ld-st" href="#negozio-${x.id}"><span class="th" style="background:${x.logobg}"><img src="${x.logo}" alt=""></span><b>${x.name}</b><i>›</i></a>`).join("");
+  return `${navbar()}<header class="sub-top ld-top"><span class="sl-k ld-k">29 e 30 dicembre</span><h1>🥂 The Last Days</h1><p>Gli ultimi 2 giorni dell'anno</p></header>
+  <section class="xc-pg ld-pg"><img class="xc-full" src="photos/lastdays/the-last-days.webp" alt="inDigo The Last Days: 29 e 30 dicembre tutto al -30%. 31 dicembre store chiuso">
+    <div class="ld-big">🔥 29 e 30 dicembre<br><span>TUTTO AL -30%</span></div>
+    <p class="ld-lead"><b>La migliore promozione dell'anno.</b><br>Meglio del Black Friday, meglio dei Saldi.<br>😱 Anche sui prodotti che non andranno in saldo a gennaio!</p>
+    <div class="ld-box"><h3>🕒 Orari di apertura</h3>
+      <div class="ld-row"><span>📆 Mar 29 dicembre</span><b>09:30–13:00 · 16:30–20:30</b></div>
+      <div class="ld-row"><span>📆 Mer 30 dicembre</span><b>09:30–13:00 · 16:30–20:30</b></div>
+      <div class="ld-row ld-off"><span>❌ Gio 31 dicembre</span><b>Chiusi</b></div></div>
+    <div class="ld-box"><h3>📍 Ti aspettiamo nei nostri store</h3>${list}</div>
+    <div class="ld-box ld-how"><h3>☝🏼 Come attivare lo sconto</h3><p>Mostra questa pagina alla cassa: lo sconto del 30% viene applicato subito.</p></div>
+    <p class="ld-note">Promo valida solo sui nuovi acquisti. Esclusi cambi e buoni reso già emessi.</p>
+    <a class="xc-btn ld-btn" href="#negozi">Trova il negozio →</a></section>`;
+}
+if(ldOn()) ROUTES.lastdays=["The Last Days",I.gift||I.bag,vLastdays];
 const XC={from:"2026-12-19", until:"2026-12-24"};
 const xcOn=()=>PREVIEW||(iso(romeNow().date)>=XC.from&&iso(romeNow().date)<=XC.until);
 function vXcash(){
