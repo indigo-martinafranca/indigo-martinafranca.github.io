@@ -314,6 +314,8 @@ nav.tabs a.reg-tab{color:#128C4B}
 .bef-it b{display:block;font-size:14px}.bef-it span{display:block;font-size:13px;line-height:1.35;opacity:.85;margin-top:2px}
 .bef-box{background:#A3212E;color:#fff}.bef-btn{background:#A3212E!important;display:block;text-align:center}
 .slide.bef .slimg{position:absolute!important;z-index:1!important;width:150px!important;right:-6px!important;bottom:-4px!important;top:auto!important;transform:none!important}.slide.bef{padding-right:140px!important}
+.slide.cap{min-height:250px}.slide.cap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.25) 40%,rgba(0,0,0,.78) 100%);z-index:0}
+.slide.cap>*{position:relative;z-index:1}.slide.cap .tag{position:absolute;background:#fff;color:#8E1B26}.slide.cap h3{text-shadow:0 2px 10px rgba(0,0,0,.5)}.slide.cap .cta{color:#1a1410}
 .ld-top{background:radial-gradient(ellipse at 50% 30%,#2A2110,#000)!important}.ld-k{background:#E8C26A!important;color:#1A1205!important}.ld-top p{color:#F5D98B!important;font-weight:800}.ld-btn{background:#1A1205!important;border:1px solid #C9952E}
 .xc-top{background:radial-gradient(circle at 70% 40%,#1F6B45,#0D3322)!important}.xc-k{color:#0D3322!important;background:#E8B54A!important}.xc-top p{color:#F3C969!important;font-weight:800}
 .xc-pg{padding:16px;text-align:center}.xc-full{width:100%;max-width:560px;border-radius:18px;display:block;margin:0 auto 14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}.xc-pg p{font-size:15px;margin:0 0 16px}
@@ -601,6 +603,7 @@ const CONFIG = {
     { tag:"Fino al 29 novembre", title:"BLACK FRIDAY", text:"Fino a domenica 29 novembre in tutti i negozi inDigo. Ti aspettiamo in store!", cta:"Trova il negozio", link:"#negozi", bg:"#000", dark:true, img:"__BF__", cls:"bfx", until:"2026-11-29" },
     { tag:"Natale 2026", title:"Aperti anche la domenica", text:"Fino al 31 dicembre, 10:00–13:00 e 17:00–20:30.", cta:"Vedi calendario", link:"#calendario", bg:"linear-gradient(135deg,#00315A,#00447A 55%,#3E7AB3)", icon:"open", cls:"opn", until:"2026-12-27" },
     { tag:"Guida Regali", kicker:"Christmas is coming!", title:"Idee regalo per lui e per lei", text:"Scopri le proposte dei nostri negozi.", cta:"Scopri", link:"https://www.indigoshop.it", bg:"linear-gradient(135deg,#8E1B26,#C0303F 60%,#D9474F)", img:"__GIFTS__", cls:"xmas", until:"2026-12-27" },
+    { tag:"Capodanno", title:"Scegli il tuo look per l'ultimo dell'anno", text:"Per non passare inosservato a mezzanotte. Ti aspettiamo in negozio fino al 30 dicembre.", cta:"Trova il negozio", link:"#negozi", bg:"#1a1410 url(photos/capodanno/sfondo.webp) 62% center/cover no-repeat", cls:"cap", from:"2026-12-28", until:"2026-12-30" },
     { tag:"Epifania · 6 gennaio", kicker:"La Befana passa da noi!", title:"Una calza inDigo per chi è stato bravo", text:"Dentro, il suo capo preferito. Niente carbone, promesso!", cta:"Riempila ora", link:"#befana", bg:"linear-gradient(135deg,#8E1B26,#C0303F 60%,#D9474F)", img:"photos/befana/calza.webp", cls:"xmas bef", from:"2026-12-28", until:"2027-01-05" },
     { tag:"Tennis · Padel · Calcio", title:"WEB CUP 2.0", text:"Il torneo di WEB Masculine Store: tabelloni, risultati e iscrizioni.", cta:"Vai alla WEB CUP", link:"https://webcup-martinafranca.github.io/#/", bg:"#000", img:"__WCUP__", cls:"wc" }
   ],
