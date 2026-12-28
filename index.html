@@ -704,7 +704,7 @@ function hoursTable(store){
 }
 
 /* ===================== AGGIORNAMENTO AUTOMATICO ===================== */
-const APP_VERSION="20261228093128";
+const APP_VERSION="20261228093154";
 let lastCheck=0, updating=false;
 async function checkUpdate(force){
   if(updating) return false;
@@ -904,9 +904,8 @@ const isFestivo=k=>FESTIVI.includes(k.slice(5))||PASQUETTA.includes(k);
 function dayKind(d){
   const k=iso(d), s=slotsFor(d,null), wd=d.getUTCDay();
   if(!s.length) return "closed";  // tutti i giorni di chiusura in rosso (domeniche comprese)
-  if(wd===0||isFestivo(k)) return isSpecialDay(k)||isFestivo(k)?"sunday":"open";
-  if(isSpecialDay(k)) return "special";
-  if(wd===0) return "sunday";
+  if(wd===0||isFestivo(k)) return "sunday";       // domenica o festivo aperto = apertura straordinaria
+  if(s.length===1) return "special";               // aperti solo mezza giornata (giallo)
   return "open";
 }
 function vCalendario(){
@@ -923,14 +922,14 @@ function vCalendario(){
   }
   const sel=calSel?new Date(calSel+"T00:00:00Z"):today;
   const det=dayDetail(sel);
-  const up=[]; for(let i=0;i<60&&up.length<8;i++){const d=addDays(today,i),k=iso(d),kd=dayKind(d); if(kd==="special"||kd==="sunday"||(kd==="closed"&&isSpecialDay(k))) up.push(d);}
+  const up=[]; for(let i=0;i<60&&up.length<8;i++){const d=addDays(today,i),k=iso(d),kd=dayKind(d); if(kd==="special"||kd==="sunday"||isSpecialDay(k)) up.push(d);}
   return `${navbar()}<header class="sub-top"><h1>Calendario</h1><p>Giorni di apertura e orari di tutti i negozi</p></header>
   <section>
     <div class="calbox">
       <div class="calhead"><button class="cnav" data-cal="-1" ${calOffset<=0?"disabled":""}>‹</button><b>${MONTHS[m]} ${y}</b><button class="cnav" data-cal="1" ${calOffset>=5?"disabled":""}>›</button></div>
       <div class="cgrid wd">${["L","M","M","G","V","S","D"].map(x=>`<span>${x}</span>`).join("")}</div>
       <div class="cgrid">${cells}</div>
-      <div class="legend"><span><i class="open"></i>Aperto</span><span><i class="sunday"></i>★ Apertura straordinaria</span><span><i class="special"></i>Orario speciale</span><span><i class="closed"></i>Chiuso</span></div>
+      <div class="legend"><span><i class="open"></i>Aperto</span><span><i class="sunday"></i>★ Apertura straordinaria</span><span><i class="special"></i>Mezza giornata</span><span><i class="closed"></i>Chiuso</span></div>
     </div>
   </section>
   <section>${det}</section>
