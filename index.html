@@ -574,7 +574,7 @@ const CONFIG = {
 
   // Banner home (si aggiornano qui). Niente prezzi/sconti senza conferma.
   // "until": il banner sparisce da solo dopo questa data (AAAA-MM-GG)
-  hoursFromGoogle: false, // true = orari e chiusure presi in automatico da Google (hours.json)
+  hoursFromGoogle: true, // true = orari e chiusure presi in automatico da Google (hours.json)
   banners: [
     { tag:"29 e 30 dicembre", title:"THE LAST DAYS", text:"Gli ultimi 2 giorni dell'anno: tutto al -30%.", cta:"Scopri", link:"#lastdays", bg:"radial-gradient(ellipse at 50% 40%,#2A2110 0%,#0B0905 55%,#000 100%)", img:"photos/lastdays/titolo.webp", img2:"photos/lastdays/fuochi.webp", cls:"ld", from:"2026-12-29", until:"2026-12-30" },
     { tag:"Ultimo giorno: 18 dicembre", tagToday:"Ultimo giorno: oggi", lastDay:"2026-12-18", title:"RITIRA LA TUA SHOPPING LIST!", text:"Prima acquisti, più risparmi: fino al -25%.", cta:"Ritirala ora", link:"#shopping", bg:"linear-gradient(135deg,#7A0F1C,#B3202F 55%,#D63A45)", img:"photos/sl/fronte-s.webp", img2:"photos/sl/retro-s.webp", cls:"xmas sl urg", from:"2026-12-01", until:"2026-12-18" },
@@ -679,7 +679,7 @@ function hoursTable(store){
 }
 
 /* ===================== AGGIORNAMENTO AUTOMATICO ===================== */
-const APP_VERSION="20261228083601";
+const APP_VERSION="20261228085001";
 let lastCheck=0, updating=false;
 async function checkUpdate(force){
   if(updating) return false;
