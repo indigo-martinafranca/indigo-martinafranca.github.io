@@ -304,6 +304,10 @@ nav.tabs a.reg-tab{color:#128C4B}
 .slide.ps .cta{align-self:center;background:#fff;color:#21415A;margin-top:10px}
 .ps-top{background:linear-gradient(160deg,#5E86A6,#21415A)!important}.ps-k{background:#fff!important;color:#21415A!important}.ps-top p{color:#DDEBF5!important;font-weight:800}
 .ps-p{font-size:14px!important;margin:0!important;text-align:left}.ps-warn{background:#21415A;color:#fff}.ps-btn{background:#21415A!important;display:block;text-align:center}
+.sd-top{background:linear-gradient(160deg,#2B6A9E,#0F3558)!important}.sd-top p{color:#DDEBF5!important;font-weight:800}
+.sd-h{font-size:16px;font-weight:800;margin:18px 0 10px;text-align:center}
+.sd-card{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin:0 0 10px;box-shadow:0 2px 10px rgba(0,0,0,.06);color:inherit;text-decoration:none;text-align:left}
+.sd-card img{width:96px;height:96px;border-radius:12px;object-fit:cover;flex:0 0 96px}.sd-card b{display:block;font-size:15px}.sd-card span{display:block;font-size:13px;line-height:1.35;margin-top:3px;opacity:.85}.sd-card i{display:block;font-style:normal;font-size:12px;font-weight:800;margin-top:6px;color:#0F3558}
 .ld-top{background:radial-gradient(ellipse at 50% 30%,#2A2110,#000)!important}.ld-k{background:#E8C26A!important;color:#1A1205!important}.ld-top p{color:#F5D98B!important;font-weight:800}.ld-btn{background:#1A1205!important;border:1px solid #C9952E}
 .xc-top{background:radial-gradient(circle at 70% 40%,#1F6B45,#0D3322)!important}.xc-k{color:#0D3322!important;background:#E8B54A!important}.xc-top p{color:#F3C969!important;font-weight:800}
 .xc-pg{padding:16px;text-align:center}.xc-full{width:100%;max-width:560px;border-radius:18px;display:block;margin:0 auto 14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}.xc-pg p{font-size:15px;margin:0 0 16px}
@@ -583,6 +587,7 @@ const CONFIG = {
   // "until": il banner sparisce da solo dopo questa data (AAAA-MM-GG)
   hoursFromGoogle: true, // true = orari e chiusure presi in automatico da Google (hours.json)
   banners: [
+    { tag:"Dal 5 gennaio", title:"SALDI INVERNALI 2027", text:"I saldi sono iniziati in tutti i nostri negozi!", cta:"Scopri", link:"#saldi", bg:"#123E66 url(photos/saldi/fondo.webp) center/cover no-repeat", img:"photos/saldi/titolo.webp", cls:"ps sd", from:"2027-01-05" },
     { tag:"2–4 gennaio", title:"PRE SALDI", text:"2–4 gennaio · riservati ai clienti registrati", cta:"Scopri", link:"#presaldi", bg:"#2E5470 url(photos/presaldi/fondo.webp) center/cover no-repeat", img:"photos/presaldi/titolo.webp", cls:"ps", from:"2027-01-02", until:"2027-01-04" },
     { tag:"29 e 30 dicembre", title:"THE LAST DAYS", text:"Gli ultimi 2 giorni dell'anno: tutto al -30%.", cta:"Scopri", link:"#lastdays", bg:"radial-gradient(ellipse at 50% 40%,#2A2110 0%,#0B0905 55%,#000 100%)", img:"photos/lastdays/titolo.webp", img2:"photos/lastdays/fuochi.webp", cls:"ld", from:"2026-12-29", until:"2026-12-30" },
     { tag:"Ultimo giorno: 18 dicembre", tagToday:"Ultimo giorno: oggi", lastDay:"2026-12-18", title:"RITIRA LA TUA SHOPPING LIST!", text:"Prima acquisti, più risparmi: fino al -25%.", cta:"Ritirala ora", link:"#shopping", bg:"linear-gradient(135deg,#7A0F1C,#B3202F 55%,#D63A45)", img:"photos/sl/fronte-s.webp", img2:"photos/sl/retro-s.webp", cls:"xmas sl urg", from:"2026-12-01", until:"2026-12-18" },
@@ -1112,6 +1117,24 @@ function vAcademy(){
 
 /* ========================= ROUTER ========================= */
 const ROUTES={home:["Home",I.home,vHome],negozi:["Negozi",I.pin,vNegozi],registrati:["Registrati",I.user,vReg],calendario:["Calendario",I.cal,vCalendario],shop:["Shop",I.bag,vShop],contatti:["Contatti",I.chat,vContatti],lavora:["Lavora con noi",I.brief,vLavora],academy:["inDigo Academy",I.brief,vAcademy]};
+const SD={from:"2027-01-05"};
+const sdOn=()=>PREVIEW||(iso(romeNow().date)>=SD.from&&(!SD.until||iso(romeNow().date)<=SD.until));
+function vSaldi(){
+  const txt={glam:"Moda donna: capi e accessori delle collezioni più ricercate, ora a prezzi di saldo.",
+    web:"Menswear premium: le collezioni uomo dei migliori brand internazionali, con sconti da non perdere.",
+    tnt:"Denim e streetwear: jeans, felpe e capispalla dei brand che fanno cultura di prodotto.",
+    "33":"Sneakers, cappelli e accessori: i modelli più cercati, finché ci sono le taglie.",
+    indigo:"Essential: tanta scelta a prezzi accessibili, ora ancora più convenienti."};
+  const img={glam:"glam",web:"web",tnt:"tnt","33":"33",indigo:"essential"};
+  const cards=["glam","web","tnt","33","indigo"].map(id=>CONFIG.stores.find(x=>x.id===id)).filter(Boolean).map(x=>`<a class="sd-card" href="#negozio-${x.id}"><img src="photos/saldi/${img[x.id]}.webp" alt="Saldi ${x.name}"><div><b>${x.name}</b><span>${txt[x.id]}</span><i>Vai al negozio ›</i></div></a>`).join("");
+  return `${navbar()}<header class="sub-top sd-top"><span class="sl-k ps-k">Winter Sale 2027</span><h1>❗ I saldi sono iniziati!</h1><p>In tutti i nostri negozi</p></header>
+  <section class="xc-pg ld-pg"><img class="xc-full" src="photos/saldi/indigo-main.webp" alt="Saldi invernali 2027 inDigo">
+    <p class="ld-lead">🔥 Sono ufficialmente partiti i <b>Saldi invernali 2027</b> in tutti i nostri negozi.<br>Approfitta di sconti imperdibili su un vastissimo assortimento di abbigliamento e calzature delle migliori collezioni internazionali.</p>
+    <div class="ld-box ps-warn"><h3>⏳ Prima acquisti, più assortimento trovi</h3><p class="ps-p">Taglie e modelli più richiesti vanno via per primi: vieni a trovarci presto.</p></div>
+    <h3 class="sd-h">📍 I saldi nei nostri store</h3>${cards}
+    <a class="xc-btn ps-btn" href="#negozi">Trova il negozio →</a></section>`;
+}
+if(sdOn()) ROUTES.saldi=["Saldi",I.gift||I.bag,vSaldi];
 const PS={from:"2027-01-02", until:"2027-01-04"};
 const psOn=()=>PREVIEW||(iso(romeNow().date)>=PS.from&&iso(romeNow().date)<=PS.until);
 function vPresaldi(){
