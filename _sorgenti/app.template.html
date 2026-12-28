@@ -392,7 +392,7 @@ box-shadow:0 0 0 3px #F3D27A,0 8px 22px rgba(179,32,47,.35);animation:slp 1.6s e
 .cd.sunday{background:var(--green);color:#fff;box-shadow:inset 0 0 0 2.5px #E8B923,0 0 0 1.5px #E8B923;position:relative}
 .cd.sunday::after{content:"★";position:absolute;top:1px;right:3px;font-size:9px;color:#FFD54A;line-height:1}
 .cd.special{background:#FFB547;color:#5A3600}
-.cd.closed{background:var(--red);color:#fff;text-decoration:line-through}
+.cd.closed{background:var(--red);color:#fff;text-decoration:line-through}.cd.closed.past{opacity:.45}.clx{color:var(--red);font-weight:800}
 .cd.off{background:#F0F2F5;color:#A3ADB8}
 .cd.past{opacity:.35}
 .cd.today{outline:2.5px solid var(--blue);outline-offset:1px}
@@ -603,7 +603,7 @@ const CONFIG = {
     { tag:"Fino al 29 novembre", title:"BLACK FRIDAY", text:"Fino a domenica 29 novembre in tutti i negozi inDigo. Ti aspettiamo in store!", cta:"Trova il negozio", link:"#negozi", bg:"#000", dark:true, img:"__BF__", cls:"bfx", until:"2026-11-29" },
     { tag:"Natale 2026", title:"Aperti anche la domenica", text:"Fino al 31 dicembre, 10:00–13:00 e 17:00–20:30.", cta:"Vedi calendario", link:"#calendario", bg:"linear-gradient(135deg,#00315A,#00447A 55%,#3E7AB3)", icon:"open", cls:"opn", until:"2026-12-27" },
     { tag:"Guida Regali", kicker:"Christmas is coming!", title:"Idee regalo per lui e per lei", text:"Scopri le proposte dei nostri negozi.", cta:"Scopri", link:"https://www.indigoshop.it", bg:"linear-gradient(135deg,#8E1B26,#C0303F 60%,#D9474F)", img:"__GIFTS__", cls:"xmas", until:"2026-12-27" },
-    { tag:"Capodanno", title:"Scegli il tuo look per l'ultimo dell'anno", text:"Per non passare inosservato a mezzanotte. Ti aspettiamo in negozio fino al 30 dicembre.", cta:"Trova il negozio", link:"#negozi", bg:"#1a1410 url(photos/capodanno/sfondo.webp) center 30%/cover no-repeat", cls:"cap", from:"2026-12-28", until:"2026-12-30" },
+    { tag:"Capodanno", title:"Scegli il tuo look per l'ultimo dell'anno", text:"Per non passare inosservato a mezzanotte. Ti aspettiamo in negozio fino al 30 dicembre.", cta:"Trova il negozio", link:"#negozi", bg:"#1a1410 url(photos/capodanno/look-capodanno.webp) center 30%/cover no-repeat", cls:"cap", from:"2026-12-28", until:"2026-12-30" },
     { tag:"Epifania · 6 gennaio", kicker:"La Befana passa da noi!", title:"Una calza inDigo per chi è stato bravo", text:"Dentro, il suo capo preferito. Niente carbone, promesso!", cta:"Riempila ora", link:"#befana", bg:"linear-gradient(135deg,#8E1B26,#C0303F 60%,#D9474F)", img:"photos/befana/calza.webp", cls:"xmas bef", from:"2026-12-28", until:"2027-01-05" },
     { tag:"Tennis · Padel · Calcio", title:"WEB CUP 2.0", text:"Il torneo di WEB Masculine Store: tabelloni, risultati e iscrizioni.", cta:"Vai alla WEB CUP", link:"https://webcup-martinafranca.github.io/#/", bg:"#000", img:"__WCUP__", cls:"wc" }
   ],
@@ -699,7 +699,7 @@ function hoursTable(store){
   const {date}=romeNow(); let h="";
   for(let i=0;i<7;i++){const d=addDays(date,i),s=slotsFor(d,store);
     const lbl=i===0?"Oggi":i===1?"Domani":DAYS[d.getUTCDay()]+" "+d.getUTCDate()+"/"+(d.getUTCMonth()+1);
-    h+=`<tr class="${i===0?"today":""}"><td>${lbl} ${statusTag(s)}</td><td>${s.length?s.map(x=>x.join("–")).join(" · "):"Chiuso"}</td></tr>`;}
+    h+=`<tr class="${i===0?"today":""}"><td>${lbl} ${statusTag(s)}</td><td>${s.length?s.map(x=>x.join("–")).join(" · "):'<span class="clx">Chiuso</span>'}</td></tr>`;}
   return `<table class="hours">${h}</table>`;
 }
 
@@ -894,10 +894,14 @@ function vStore(id){
   </section>`;
 }
 let calOffset=0, calSel=null;
+function isSpecialDay(k){
+  if(CONFIG.special[k]) return true;
+  return !!(GH&&GH.stores&&Object.values(GH.stores).some(g=>(g.special&&g.special[k])||(g.specialFar&&g.specialFar[k])));
+}
 function dayKind(d){
   const k=iso(d), s=slotsFor(d,null), wd=d.getUTCDay();
-  if(!s.length) return wd===0&&!CONFIG.special[k]?"off":"closed";
-  if(CONFIG.special[k]) return "special";
+  if(!s.length) return "closed";  // tutti i giorni di chiusura in rosso (domeniche comprese)
+  if(isSpecialDay(k)) return wd===0?"sunday":"special";
   if(wd===0) return "sunday";
   return "open";
 }
@@ -915,7 +919,7 @@ function vCalendario(){
   }
   const sel=calSel?new Date(calSel+"T00:00:00Z"):today;
   const det=dayDetail(sel);
-  const up=[]; for(let i=0;i<60&&up.length<8;i++){const d=addDays(today,i),k=iso(d),kd=dayKind(d); if(kd==="special"||kd==="sunday"||kd==="closed") up.push(d);}
+  const up=[]; for(let i=0;i<60&&up.length<8;i++){const d=addDays(today,i),k=iso(d),kd=dayKind(d); if(kd==="special"||kd==="sunday"||(kd==="closed"&&isSpecialDay(k))) up.push(d);}
   return `${navbar()}<header class="sub-top"><h1>Calendario</h1><p>Giorni di apertura e orari di tutti i negozi</p></header>
   <section>
     <div class="calbox">
@@ -945,7 +949,7 @@ function statusTag(sl){
 function dayDetail(d){
   const k=iso(d), kind=dayKind(d);
   const lbl=`${DAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].toLowerCase()} ${d.getUTCFullYear()}`;
-  const rows=CONFIG.stores.map(s=>{const sl=slotsFor(d,s);return `<tr><td>${s.short} ${statusTag(sl)}</td><td>${sl.length?sl.map(x=>x.join("–")).join(" · "):"Chiuso"}</td></tr>`}).join("");
+  const rows=CONFIG.stores.map(s=>{const sl=slotsFor(d,s);return `<tr><td>${s.short} ${statusTag(sl)}</td><td>${sl.length?sl.map(x=>x.join("–")).join(" · "):'<span class="clx">Chiuso</span>'}</td></tr>`}).join("");
   const note=CONFIG.notes&&CONFIG.notes[k]?`<p class="cnote">${CONFIG.notes[k]}</p>`:"";
   return `<div class="info"><div class="dhead"><span class="sw ${kind}"></span><b>${lbl}</b></div>${note}<table class="hours">${rows}</table></div>`;
 }
