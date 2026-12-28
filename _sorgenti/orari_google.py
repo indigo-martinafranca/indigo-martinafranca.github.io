@@ -19,17 +19,18 @@ def slots_by_day(periods,key):
     out.setdefault(k,[]).append([hm(o),close])
   for v in out.values(): v.sort()
   return out
+KEEP=[]
 res={"updated":datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),"stores":{}}
 for s in STORES:
   pid=s.get("placeId")
   if not pid:
     j=req("https://places.googleapis.com/v1/places:searchText",{"textQuery":s["query"],"languageCode":"it"},"places.id,places.displayName,places.formattedAddress")
-    if not j.get("places"): print("NON TROVATO:",s["id"]); continue
+    if not j.get("places"): print("NON TROVATO:",s["id"]); KEEP.append(s["id"]); continue
     p=j["places"][0]; pid=p["id"]; print(f'{s["id"]}: trovato {p["displayName"]["text"]} - {p.get("formattedAddress")} -> {pid}')
   d=req(f"https://places.googleapis.com/v1/places/{pid}?languageCode=it","","id,displayName,regularOpeningHours,currentOpeningHours")
   reg=d.get("regularOpeningHours") or {}
   week=slots_by_day(reg.get("periods"),lambda o:str(o["day"]))
-  if not reg.get("periods"): print("Senza orari:",s["id"]); continue
+  if not reg.get("periods"): print("Senza orari:",s["id"]); KEEP.append(s["id"]); continue
   week={str(i):week.get(str(i),[]) for i in range(7)}
   cur=d.get("currentOpeningHours") or {}
   bydate=slots_by_day(cur.get("periods"),lambda o:"%04d-%02d-%02d"%(o["date"]["year"],o["date"]["month"],o["date"]["day"]) if o.get("date") else None)
@@ -44,5 +45,15 @@ out=os.path.join(os.path.dirname(__file__),"..","hours.json")
 old=None
 try: old=json.load(open(out))
 except Exception: pass
+# Unisci con i dati precedenti: Google via API mostra gli orari speciali solo dei prossimi 7 giorni,
+# quindi le date speciali piu lontane gia note restano; i negozi non letti restano com'erano.
+if old and old.get("stores"):
+  oggi=datetime.date.today(); lim=(oggi+datetime.timedelta(days=6)).isoformat()
+  for sid,os_ in old["stores"].items():
+    if sid not in res["stores"]:
+      res["stores"][sid]=os_; continue
+    for k,v in (os_.get("special") or {}).items():
+      if k>lim: res["stores"][sid]["special"].setdefault(k,v)
+    res["stores"][sid]["special"]=dict(sorted(res["stores"][sid]["special"].items()))
 if old and {k:v for k,v in old.items() if k!="updated"}=={k:v for k,v in res.items() if k!="updated"}: print("Nessuna modifica"); sys.exit(0)
 if res["stores"]: json.dump(res,open(out,"w"),ensure_ascii=False,indent=1)

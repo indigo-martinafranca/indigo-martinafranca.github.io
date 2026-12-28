@@ -574,6 +574,7 @@ const CONFIG = {
 
   // Banner home (si aggiornano qui). Niente prezzi/sconti senza conferma.
   // "until": il banner sparisce da solo dopo questa data (AAAA-MM-GG)
+  hoursFromGoogle: false, // true = orari e chiusure presi in automatico da Google (hours.json)
   banners: [
     { tag:"29 e 30 dicembre", title:"THE LAST DAYS", text:"Gli ultimi 2 giorni dell'anno: tutto al -30%.", cta:"Scopri", link:"#lastdays", bg:"radial-gradient(ellipse at 50% 40%,#2A2110 0%,#0B0905 55%,#000 100%)", img:"photos/lastdays/titolo.webp", img2:"photos/lastdays/fuochi.webp", cls:"ld", from:"2026-12-29", until:"2026-12-30" },
     { tag:"Ultimo giorno: 18 dicembre", tagToday:"Ultimo giorno: oggi", lastDay:"2026-12-18", title:"RITIRA LA TUA SHOPPING LIST!", text:"Prima acquisti, più risparmi: fino al -25%.", cta:"Ritirala ora", link:"#shopping", bg:"linear-gradient(135deg,#7A0F1C,#B3202F 55%,#D63A45)", img:"photos/sl/fronte-s.webp", img2:"photos/sl/retro-s.webp", cls:"xmas sl urg", from:"2026-12-01", until:"2026-12-18" },
@@ -649,6 +650,8 @@ function slotsFor(d,store){
   if(!store && GH){ const s0=CONFIG.stores.find(s=>GH.stores&&GH.stores[s.id]); if(s0) store=s0; }
   const g=store&&GH&&GH.stores&&GH.stores[store.id];
   if(g&&g.special&&g.special[k]) return g.special[k];
+  // Opzione "orari da Google": se il negozio ha gli orari Google, valgono solo quelli (gli orari scritti nell'app restano di riserva)
+  if(CONFIG.hoursFromGoogle&&g&&g.week&&g.week[wd]) return g.week[wd];
   if(CONFIG.special[k]) return CONFIG.special[k];
   if(wd===0){const s=CONFIG.sundayOpen; if(k>=s.from&&k<=s.to) return s.slots;}
   if(g&&g.week&&g.week[wd]) return g.week[wd];
