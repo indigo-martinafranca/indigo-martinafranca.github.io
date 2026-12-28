@@ -53,5 +53,9 @@ if old and old.get("stores"):
     if sid not in res["stores"]:
       res["stores"][sid]=os_; continue
     res["stores"][sid]["special"]=dict(sorted(res["stores"][sid]["special"].items()))
+    # orari speciali lontani (oltre 7 giorni) scritti dal controllo settimanale dal PC: si conservano, tolte le date passate
+    far={k:v for k,v in (os_.get("specialFar") or {}).items() if k>=oggi.isoformat()}
+    if far: res["stores"][sid]["specialFar"]=far
+  if old.get("farUpdated"): res["farUpdated"]=old["farUpdated"]
 if old and {k:v for k,v in old.items() if k!="updated"}=={k:v for k,v in res.items() if k!="updated"}: print("Nessuna modifica"); sys.exit(0)
 if res["stores"]: json.dump(res,open(out,"w"),ensure_ascii=False,indent=1)

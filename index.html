@@ -674,6 +674,7 @@ function slotsFor(d,store){
   if(!store && GH){ const s0=CONFIG.stores.find(s=>GH.stores&&GH.stores[s.id]); if(s0) store=s0; }
   const g=store&&GH&&GH.stores&&GH.stores[store.id];
   if(g&&g.special&&g.special[k]) return g.special[k];
+  if(g&&g.specialFar&&g.specialFar[k]) return g.specialFar[k];
   // Opzione "orari da Google": se il negozio ha gli orari Google, valgono solo quelli (gli orari scritti nell'app restano di riserva)
   if(CONFIG.special[k]) return CONFIG.special[k];
   if(CONFIG.hoursFromGoogle&&g&&g.week&&g.week[wd]) return g.week[wd];
@@ -703,7 +704,7 @@ function hoursTable(store){
 }
 
 /* ===================== AGGIORNAMENTO AUTOMATICO ===================== */
-const APP_VERSION="20261228092611";
+const APP_VERSION="20261228092638";
 let lastCheck=0, updating=false;
 async function checkUpdate(force){
   if(updating) return false;
