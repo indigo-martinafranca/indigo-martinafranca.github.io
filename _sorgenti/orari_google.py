@@ -45,15 +45,13 @@ out=os.path.join(os.path.dirname(__file__),"..","hours.json")
 old=None
 try: old=json.load(open(out))
 except Exception: pass
-# Unisci con i dati precedenti: Google via API mostra gli orari speciali solo dei prossimi 7 giorni,
-# quindi le date speciali piu lontane gia note restano; i negozi non letti restano com'erano.
+# I negozi non letti restano com'erano. Google via API mostra gli orari speciali solo dei prossimi 7 giorni:
+# le date piu lontane arrivano da sole quando entrano nella finestra (o da CONFIG.special nell'app).
 if old and old.get("stores"):
   oggi=datetime.date.today(); lim=(oggi+datetime.timedelta(days=6)).isoformat()
   for sid,os_ in old["stores"].items():
     if sid not in res["stores"]:
       res["stores"][sid]=os_; continue
-    for k,v in (os_.get("special") or {}).items():
-      if k>lim: res["stores"][sid]["special"].setdefault(k,v)
     res["stores"][sid]["special"]=dict(sorted(res["stores"][sid]["special"].items()))
 if old and {k:v for k,v in old.items() if k!="updated"}=={k:v for k,v in res.items() if k!="updated"}: print("Nessuna modifica"); sys.exit(0)
 if res["stores"]: json.dump(res,open(out,"w"),ensure_ascii=False,indent=1)
